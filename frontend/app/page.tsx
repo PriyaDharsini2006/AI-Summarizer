@@ -24,8 +24,14 @@ export default function Summarizer() {
     setSummary("");
 
     try {
+      const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+      if (!API_URL) {
+        throw new Error("API URL is not configured");
+      }
+
       const response = await fetch(
-        "http://localhost:8002/summarize",
+        `${API_URL}/summarize`,
         {
           method: "POST",
           headers: {
@@ -62,7 +68,6 @@ export default function Summarizer() {
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-10">
-
       <div className="w-full max-w-2xl rounded-2xl bg-white p-8 shadow-lg">
 
         <h1 className="mb-3 text-center text-3xl font-bold text-green-600">
